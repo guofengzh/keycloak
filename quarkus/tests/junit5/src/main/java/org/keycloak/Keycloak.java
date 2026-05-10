@@ -22,6 +22,7 @@ import static java.util.Optional.ofNullable;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.TimeoutException;
@@ -63,10 +64,13 @@ public class Keycloak {
         System.setProperty("quarkus.http.test-port", "${kc.http-port}");
         System.setProperty("quarkus.http.test-ssl-port", "${kc.https-port}");
         System.setProperty("java.util.concurrent.ForkJoinPool.common.threadFactory", QuarkusForkJoinWorkerThreadFactory.class.getName());
+
+        System.setProperty("quarkus.datasource.username", "SYSDBA");
+        System.setProperty("quarkus.datasource.password", "Dm123456");
     }
 
     public static void main(String[] args) {
-        Keycloak.builder().start(args);
+        Keycloak.builder().setHomeDir(Paths.get("D:\\Project\\Keycloark\\keycloak-26.0.8")).start(args);
     }
 
     public static class Builder {

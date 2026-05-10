@@ -143,6 +143,11 @@ public class IgnoredArtifacts {
                     case POSTGRES -> JDBC_POSTGRES;
                     case MSSQL -> JDBC_MSSQL;
                     case ORACLE -> JDBC_ORACLE;
+                    case DM -> Set.of(
+                            "io.quarkus:quarkus-jdbc-dm",
+                            "io.quarkus:quarkus-jdbc-dm-deployment",
+                            "com.dameng:dmjdbc"
+                    );
                 })
                 .flatMap(Collection::stream)
                 .collect(Collectors.toSet());

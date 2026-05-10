@@ -166,6 +166,13 @@ public final class Database {
                 "jdbc:mysql://${kc.db-url-host:localhost}:${kc.db-url-port:3306}/${kc.db-url-database:keycloak}${kc.db-url-properties:}",
                 asList("org.keycloak.connections.jpa.updater.liquibase.UpdatedMySqlDatabase")
         ),
+        DM("dm",
+                "dm.jdbc.driver.DmDriver",
+                "dm.jdbc.driver.DmdbXADataSource",
+                "org.keycloak.quarkus.runtime.storage.database.jpa.MyDmDialect",
+                "jdbc:dm://localhost:5236/test?user=SYSDBA&password=Dm123456",
+                asList("liquibase.database.core.OracleDatabase")
+        ),
         MARIADB("mariadb",
                 "org.mariadb.jdbc.MariaDbDataSource",
                 "org.mariadb.jdbc.Driver",
