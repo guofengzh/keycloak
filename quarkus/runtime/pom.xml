@@ -24,6 +24,12 @@
             <artifactId>DmDialect-for-hibernate6.6</artifactId>
             <version>8.1.4.93</version>
         </dependency>
+        <dependency>
+            <groupId>com.github.mengweijin</groupId>
+            <artifactId>db-migration-dameng-liquibase</artifactId>
+            <version>2.2.1</version>
+        </dependency>
+
         <!-- Quarkus -->
         <dependency>
             <groupId>io.quarkus</groupId>

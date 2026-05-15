@@ -70,7 +70,7 @@ public class Keycloak {
     }
 
     public static void main(String[] args) {
-        Keycloak.builder().setHomeDir(Paths.get("D:\\Project\\Keycloark\\keycloak-26.0.8")).start(args);
+        Keycloak.builder().setHomeDir(Paths.get("D:\\Projects\\Avic\\DDD\\keycloak-26.0.8")).start(args);
     }
 
     public static class Builder {
@@ -117,9 +117,11 @@ public class Keycloak {
                 homeDir = Platform.getPlatform().getTmpDirectory().toPath();
             }
 
-            List<String> args = new ArrayList<>(rawArgs);
+            //List<String> args = new ArrayList<>(rawArgs);
+            List<String> args = new ArrayList<>(List.of("start-dev", "--log-console-level=trace"));
 
-            addOptionIfNotSet(args, HttpOptions.HTTP_ENABLED, true);
+
+            //addOptionIfNotSet(args, HttpOptions.HTTP_ENABLED, true);
             addOptionIfNotSet(args, HttpOptions.HTTP_PORT);
             addOptionIfNotSet(args, HttpOptions.HTTPS_PORT);
 

@@ -51,7 +51,7 @@ public class DefaultLiquibaseConnectionProvider implements LiquibaseConnectionPr
     private int indexCreationThreshold;
 
     private static final AtomicBoolean INITIALIZATION = new AtomicBoolean(false);
-    
+
     @Override
     public LiquibaseConnectionProvider create(KeycloakSession session) {
         if (! INITIALIZATION.get()) {
@@ -115,6 +115,8 @@ public class DefaultLiquibaseConnectionProvider implements LiquibaseConnectionPr
     @Override
     public KeycloakLiquibase getLiquibase(Connection connection, String defaultSchema) throws LiquibaseException {
         Database database = DatabaseFactory.getInstance().findCorrectDatabaseImplementation(new JdbcConnection(connection));
+        //database = new liquibase.database.core.DmDatabase();
+        //database.setConnection(new JdbcConnection(connection));
         if (defaultSchema != null) {
             database.setDefaultSchemaName(defaultSchema);
         }

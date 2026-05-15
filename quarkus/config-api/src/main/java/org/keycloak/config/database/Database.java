@@ -171,7 +171,7 @@ public final class Database {
                 "dm.jdbc.driver.DmdbXADataSource",
                 "org.keycloak.quarkus.runtime.storage.database.jpa.MyDmDialect",
                 "jdbc:dm://localhost:5236/test?user=SYSDBA&password=Dm123456",
-                asList("liquibase.database.core.OracleDatabase")
+                asList("liquibase.database.core.DmDatabase")
         ),
         MARIADB("mariadb",
                 "org.mariadb.jdbc.MariaDbDataSource",
