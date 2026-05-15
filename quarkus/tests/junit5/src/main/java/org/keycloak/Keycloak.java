@@ -64,12 +64,10 @@ public class Keycloak {
         System.setProperty("quarkus.http.test-port", "${kc.http-port}");
         System.setProperty("quarkus.http.test-ssl-port", "${kc.https-port}");
         System.setProperty("java.util.concurrent.ForkJoinPool.common.threadFactory", QuarkusForkJoinWorkerThreadFactory.class.getName());
-
-        System.setProperty("quarkus.datasource.username", "SYSDBA");
-        System.setProperty("quarkus.datasource.password", "Dm123456");
     }
 
     public static void main(String[] args) {
+        // TODO: Only used when launched from IDE
         Keycloak.builder().setHomeDir(Paths.get("D:\\Projects\\Avic\\DDD\\keycloak-26.0.8")).start(args);
     }
 

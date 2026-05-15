@@ -170,7 +170,7 @@ public final class Database {
                 "dm.jdbc.driver.DmDriver",
                 "dm.jdbc.driver.DmdbXADataSource",
                 "org.keycloak.quarkus.runtime.storage.database.jpa.MyDmDialect",
-                "jdbc:dm://localhost:5236/test?user=SYSDBA&password=Dm123456",
+                "jdbc:dm://${kc.db-url-host:localhost}:${kc.db-url-port:5236}/${kc.db-url-database:keycloak}${kc.db-url-properties:}",
                 asList("liquibase.database.core.DmDatabase")
         ),
         MARIADB("mariadb",
